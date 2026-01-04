@@ -8,15 +8,48 @@
     <body>
         <h1>My Notes App</h1>
         <p>This is my first real project</p>
-        <input id="noteInput" type="text" placeholder="write a note" />
+        <input id="noteInput" type="text" placeholder="Write a note" onkeydown="handleKey(event)" />
+
         <button onclick="showMessage()">Add Note</button>
         <div id="notes"></div>
 
-        <script>
+        <script> var editingNote = null;
+
             function showMessage() {
-                var note = document.getElementById("noteInput").value;
-                document.getElementById("notes").innerHTML += "<p>" + note + "</p>";
-                document.getElementById("noteInput").value = "";}
+                        var note = document.getElementById("noteInput").value;
+
+                            if (note === "") return;
+
+                             if (editingNote) {
+                              editingNote.firstChild.textContent = note;
+                                 editingNote = null;
+                                            } else {
+                                       document.getElementById("notes").innerHTML += 
+                                                   "<p>" + note +
+                                       " <button onclick='editNote(this)'>Edit</button>" +
+                                            " <button onclick='deleteNote(this)'>Delete</button></p>";
+                                                 }
+
+                                            document.getElementById("noteInput").value = "";
+                                    }
+
+                function deleteNote(button) 
+                                              {
+                button.parentElement.remove();}
+                function handleKey(event) {
+                if (event.key === "Enter") {
+                showMessage();
+                              }
+                                          }
+                                function editNote(button) {
+                                editingNote = button.parentElement;
+                                var noteText = editingNote.firstChild.textContent;
+                                document.getElementById("noteInput").value = noteText;
+}
+
+
+
+
         </script>
     </body>
 
